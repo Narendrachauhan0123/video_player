@@ -1,0 +1,202 @@
+"use client";
+import React, { useState } from "react";
+import InputField from "./Input";
+import { signup } from "api/login";
+import { useAuthStore } from "utils/auth";
+import { getSiteInfo } from "api/exam";
+import LoaderButton from "./loader-button";
+import { useRouter } from "next/navigation";
+import Image from "next/image";
+const RegisterForm = () => {
+  // const [formData, setFormData] = useState({
+  //   firstName: "",
+  //   lastName: "",
+  //   phone: "",
+  //   email: "",
+  //   password: "",
+  //   confirmPassword: "",
+  //   username: "",
+  //   city: "",
+  //   state: "",
+  //   country: "",
+  // });
+
+  const [showPassword, setShowPassword] = useState(false);
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
+  const { login: storeLogin, setSiteInfo } = useAuthStore();
+  const router = useRouter()
+  // const handleChange = (e) => {
+  //   setFormData({ ...formData, [e.target.name]: e.target.value });
+  // };
+
+  const togglePasswordVisibility = () => {
+    setShowPassword(!showPassword);
+  };
+
+  const handleSubmit = async (e: any) => {
+    e.preventDefault();
+
+    setLoading(true);
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+    //  console.log({e:formData.get('users[0][username]')})
+    try {
+      const data = await signup(formData);
+      setLoading(false);
+      if (data?.error) return setError(data?.error);
+      setError("");
+      storeLogin(data!.token);
+      const info = await getSiteInfo(data!.token);
+      setSiteInfo(info);
+      router.push("/dashboard")
+    } catch (e: any) {
+      console.log(e)
+      setError(e.message.debuginfo)
+    }
+    e.preventDefault();
+    setLoading(false);
+
+  };
+
+  return (
+    <div className=" ">
+      <div className=" flex items-center justify-center">
+        <div className="bg-white rounded-lg shadow-lg p-8 w-full relative max-w-3xl">
+          <button className="absolute top-3 right-4 text-xl font-bold">
+            <a href="/login">×</a>
+          </button>
+          <div className="flex justify-center mb-6">
+            <Image
+              src="/svg/sanjay-logo.svg"
+              alt="Sanjay Saraf"
+              className="h-24 object-contain"
+            />
+          </div>
+          {error && (
+            <div
+              style={{ letterSpacing: "0.5px" }}
+              className="mb-4 text-xs  text-color  bg-[#FFC4CC] p-2 pl-2 rounded-md"
+            >
+              {error}
+            </div>
+          )}
+
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <InputField
+                name="users[0][firstname]"
+                placeholder="First Name"
+                // value={formData.firstName}
+                // onChange={handleChange}
+                required
+              />
+              <InputField
+                name="users[0][lastname]"
+                placeholder="Last Name"
+                // value={formData.lastName}
+                // onChange={handleChange}
+                required
+              />
+              {/* <InputField
+                name="phone"
+                placeholder="+91-1234567890"
+                value={formData.phone}
+                onChange={handleChange}
+                required
+              /> */}
+              <InputField
+                name="users[0][email]"
+                type="email"
+                placeholder="student1@gmail.com"
+                // value={formData.email}
+                // onChange={handleChange}
+                required
+              />
+              <div className="relative">
+                <InputField
+                  name="users[0][password]"
+                  type={showPassword ? "text" : "password"}
+                  placeholder="Password"
+                  // value={formData.password}
+                  // onChange={handleChange}
+                  required
+                />
+                <button
+                  type="button"
+                  onClick={togglePasswordVisibility}
+                  className="absolute inset-y-0 right-2 top-2 px-2 text-gray-600 text-sm"
+                >
+                  {showPassword ? "🙈" : "👁️"}
+                </button>
+              </div>
+              <InputField
+                name="confirmPassword"
+                type="password"
+                placeholder="Confirm Password"
+                // value={formData.confirmPassword}
+                // onChange={handleChange}
+                required
+              />
+              <InputField
+                name="users[0][username]"
+                placeholder="Username"
+                // value={formData.username}
+                // onChange={handleChange}
+                required
+              />
+              <InputField
+                name="users[0][city]"
+                placeholder="City"
+                // value={formData.city}
+                // onChange={handleChange}
+                required
+              />
+              <div>
+                <select
+                  name="state"
+                  // value={formData.state}
+                  // onChange={handleChange}
+                  className="border border-gray-300 rounded px-4 py-2 w-full"
+                  required
+                >
+                  <option value="">Select State</option>
+                  <option value="Uttar Pradesh">Uttar Pradesh</option>
+                  <option value="Bihar">Bihar</option>
+                  <option value="Maharashtra">Maharashtra</option>
+                </select>
+              </div>
+              <div>
+                <select
+                  name="users[0][country]"
+                  // value={formData.country}
+                  // onChange={handleChange}
+                  className="border border-gray-300 rounded px-4 py-2 w-full"
+                  required
+                >
+                  <option value="">Select Country</option>
+                  <option value="India">India</option>
+                  <option value="Nepal">Nepal</option>
+                  <option value="Bangladesh">Bangladesh</option>
+                </select>
+              </div>
+            </div>
+
+            <div className="text-center pt-4">
+              <LoaderButton text={"Create account"} loading={loading} />
+
+              {/* <button
+                type="submit"
+                className="bg-blue-900 text-white font-medium px-6 py-2 rounded hover:bg-blue-800"
+              >
+                Create account
+              </button> */}
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default RegisterForm;

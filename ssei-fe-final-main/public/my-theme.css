@@ -1,0 +1,379 @@
+/* --- Chat Widget Container --- */
+.bpw-chat-container #btn-reset,
+.bpw-chat-container #btn-conversations,
+.bpw-chat-container #btn-download {
+  display: none;
+}
+
+button.bpw-widget-btn.bpw-floating-button {
+  background-color: #1e3a8a;
+  color: white;
+  padding: 1rem;
+  border-radius: 9999px;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
+    0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  transition: background-color 0.2s ease-in-out;
+}
+
+button.bpw-widget-btn.bpw-floating-button:hover {
+  background-color: #1e40af;
+}
+
+/* ---------------------------------
+   MAIN CHAT CONTAINER (RESPONSIVE)
+------------------------------------ */
+.bpw-chat-container {
+  width: 360px !important;
+  max-width: calc(100vw - 32px) !important; /* keep margin space */
+  height: 520px;
+  max-height: calc(100vh - 80px); /* prevent overflow on short screens */
+  overflow: hidden;
+  font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+  background-color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  margin: 20px 16px;
+  box-shadow: 0px 0px 15px 6px rgba(0, 0, 0, 0.1),
+    0px 4px 6px -4px rgba(0, 0, 0, 0.1);
+  border: 0px;
+}
+
+/* EXTRA SAFE FOR VERY SMALL SCREENS */
+@media (max-width: 420px) {
+  .bpw-chat-container {
+    width: calc(100vw - 20px) !important;
+    margin: 10px !important;
+    border-radius: 12px;
+  }
+}
+
+/* Header */
+.bpw-header-container {
+  background: linear-gradient(135deg, #0052cc, #2684ff);
+  color: #fff;
+  padding: 0.75rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 0px;
+}
+
+.bpw-bot-avatar {
+  display: none;
+}
+
+.bpw-header-title,
+.bpw-header-title-container {
+  padding-left: 0;
+}
+
+.bpw-header-title-container {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.bpw-header-name {
+  font-size: 14px;
+}
+
+.bpw-header-icon {
+  background: transparent;
+  border: none;
+  color: #fff;
+  opacity: 0.85;
+  transition: opacity 0.2s ease;
+}
+
+.bpw-header-icon:hover {
+  opacity: 1;
+}
+
+/* Message List */
+.bpw-msg-list-container {
+  flex: 1;
+  overflow-y: auto;
+  background: #f9fafc;
+}
+
+/* User messages */
+.bpw-from-user .bpw-chat-bubble {
+  background: #0052cc;
+  color: #fff;
+  border-radius: 1.2rem 1.2rem 0 1.2rem;
+  padding: 0.6rem 0.9rem;
+  max-width: 80%;
+  margin-left: auto;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.bpw-message-group > :not(:last-child):not(.hidden) {
+  margin-bottom: 20px; 
+}
+
+div.bpw-chat-bubble-content {
+  background-color: transparent !important;
+  border: 0 !important;
+  padding: 0px;
+}
+
+/* Bot messages */
+.bpw-from-bot .bpw-chat-bubble {
+  background: #e9eef9;
+  color: #333;
+  border-radius: 1.2rem 1.2rem 1.2rem 0;
+  padding: 0.6rem 0.9rem;
+  max-width: 80%;
+  margin-right: auto;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* Composer */
+.bpw-keyboard {
+  background: #fff;
+  padding: 0rem 0.2rem;
+  position: relative; /* needed for absolute dropdown */
+  box-shadow: 0px 0px 20px 5px rgba(0, 0, 0, 0.1),
+    0px 4px 6px -4px rgba(0, 0, 0, 0.1);
+}
+
+.bpw-composer-inner {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.bpw-composer-textarea textarea {
+  width: 100%;
+  border: 1px solid #d6d9de;
+  border-radius: 1rem;
+  padding: 0.5rem 0.9rem;
+  font-size: 14px;
+  resize: none;
+  transition: border-color 0.2s ease;
+}
+
+.bpw-composer-textarea textarea:focus {
+  border-color: #0052cc;
+}
+
+/* Send button */
+.bpw-send-button {
+  background: #0052cc;
+  color: #fff;
+  border: none;
+  border-radius: 12px !important;
+  padding: 10px 16px !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  transition: background 0.2s ease;
+}
+
+.bpw-send-button:hover:not(:disabled) {
+  background: #0041a8;
+}
+
+.bpw-send-button:disabled {
+  background: #aab8d5;
+}
+
+/* Date label */
+.bpw-date-container {
+  text-align: center;
+  font-size: 0.75rem;
+  color: #888;
+  margin: 0.75rem 0;
+}
+
+/* ============================== */
+/*      QUICK REPLY DROPDOWN      */
+/* ============================== */
+
+/* FLOAT ABOVE INPUT (OVER COMPOSER) */
+.bpw-keyboard-quick_reply-dropdown {
+  position: absolute;
+  bottom: 0;
+  left: -10px;
+  width: calc(100% + 20px);
+  padding: 12px;
+  z-index: 9999;
+  background: #ffffff;
+  border-radius: 0;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* On very small screens, keep it within viewport */
+@media (max-width: 420px) {
+  .bpw-keyboard-quick_reply-dropdown {
+    left: 0;
+    width: 100%;
+    padding: 8px;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+  }
+}
+
+/* CONTROL (input box) */
+.bpw-keyboard-quick_reply-dropdown [class*="-control"] {
+  background: #ffffff !important;
+  border: 1px solid #d6d9de !important;
+  border-radius: 12px !important;
+  min-height: 42px !important;
+  box-shadow: none !important;
+}
+
+.bpw-keyboard-quick_reply-dropdown [class*="-control"]:hover {
+  border-color: #0052cc !important;
+}
+
+.bpw-keyboard-quick_reply-dropdown [class*="-control"][class*="-is-focused"] {
+  border-color: #0052cc !important;
+  box-shadow: 0 0 0 1px #0052cc20 !important;
+}
+
+/* TEXT */
+.bpw-keyboard-quick_reply-dropdown [class*="-placeholder"] {
+  color: #888 !important;
+  font-size: 14px !important;
+}
+
+.bpw-keyboard-quick_reply-dropdown [class*="-singleValue"] {
+  font-size: 14px !important;
+  color: #333 !important;
+}
+
+.bpw-keyboard-quick_reply-dropdown input {
+  font-size: 14px !important;
+  color: #333 !important;
+}
+
+/* MENU */
+.bpw-keyboard-quick_reply-dropdown [class*="-menu"] {
+  background: #fff;
+  border: 1px solid #d6d9de;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+  margin-top: 6px;
+  overflow: hidden;
+}
+
+/* OPTIONS */
+.bpw-keyboard-quick_reply-dropdown [class*="-option"] {
+  padding: 10px;
+  font-size: 14px;
+  color: #333;
+}
+
+.bpw-keyboard-quick_reply-dropdown [class*="-option"]:hover {
+  background: #f0f5ff !important;
+}
+
+.bpw-keyboard-quick_reply-dropdown [class*="-option"][class*="-is-selected"] {
+  background: #0052cc !important;
+  color: #fff !important;
+}
+
+/* INDICATORS */
+.bpw-keyboard-quick_reply-dropdown [class*="-indicatorSeparator"] {
+  display: none !important;
+}
+
+.bpw-keyboard-quick_reply-dropdown [class*="-indicatorContainer"] {
+  color: #666 !important;
+}
+
+.bpw-keyboard-quick_reply-dropdown [class*="-indicatorContainer"]:hover {
+  color: #0052cc !important;
+}
+
+/* SELECT BUTTON (matches send button) */
+.bpw-keyboard-quick_reply-dropdown button.bpw-button {
+  width: 100%;
+  background: #0052cc !important;
+  color: #fff !important;
+  border-radius: 12px !important;
+  padding: 10px !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  border: none !important;
+}
+
+.bpw-keyboard-quick_reply-dropdown button.bpw-button:hover {
+  background: #0041a8 !important;
+}
+
+/* ========================================= */
+/*   OPTIONS CARD / CAROUSEL (WELCOME CARD)  */
+/* ========================================= */
+
+/* Container card inside bot bubble */
+.bpw-card-container {
+  width: 100%;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 12px 14px 10px;
+  border: 1px solid #e1e4ec;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+  box-sizing: border-box;
+}
+
+/* Make sure slider doesn't clip shadows too aggressively */
+.bpw-card-container .slick-list {
+  overflow: visible;
+}
+
+/* Header */
+.bpw-card-header {
+  margin-bottom: 8px;
+}
+
+.bpw-card-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 2px;
+}
+
+.bpw-card-subtitle {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+/* Buttons wrapper */
+.bpw-card-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+/* Individual option buttons */
+.bpw-card-action {
+  display: block;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: #f3f6ff;
+  color: #0052cc;
+  font-size: 13px;
+  line-height: 1.3;
+  border: 1px solid #d6d9de;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease,
+    box-shadow 0.15s ease;
+  white-space: normal;
+}
+
+.bpw-card-action:hover {
+  background: #0052cc;
+  color: #ffffff;
+  border-color: #0052cc;
+  box-shadow: 0 2px 6px rgba(0, 82, 204, 0.35);
+}
+
+/* Touch-friendly tap area on mobile */
+@media (max-width: 420px) {
+  .bpw-card-action {
+    font-size: 14px;
+    padding: 10px 14px;
+  }
+}

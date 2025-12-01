@@ -1,0 +1,537 @@
+@import "tailwindcss";
+
+/* Line clamp utility */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --primary: #09256b;
+  --secondary: #0e85ff;
+  --heading_color: #222222;
+  --text_color: #444444;
+}
+html {
+  font-size: 15px; /* Default browser is 16px */
+}
+
+
+.tab-container > button:first-child {
+  border-radius: 5px 0px 0px 5px;
+}
+.tab-container > button:last-child {
+  border-radius: 0px 5px 5px 0px;
+}
+.login-intro {
+  background-image: url("/images/Intro.png");
+  width: 100%;
+  /* height: 100vh; */
+
+  background-size: cover; /* Optional: covers full area */
+  background-position: center; /* Optional: centers the image */
+  background-repeat: no-repeat; /* Optional: prevents repeating */
+}
+
+.ques-input input {
+
+background: #FFFFFF;
+border: 1px solid #CCCCCC;
+border-radius: 8px;
+
+}
+
+.ques-input input::placeholder {
+
+font-style: normal;
+font-weight: 400;
+font-size: 16px;
+line-height: 24px;
+/* identical to box height, or 150% */
+
+color: #666666;
+
+
+
+
+}
+
+
+.ques-input label {
+
+font-style: normal;
+font-weight: 400;
+font-size: 12px;
+line-height: 16px;
+/* identical to box height, or 133% */
+
+color: #444444;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+align-self: stretch;
+flex-grow: 0;
+
+}
+
+.bg-overlay {
+  background: #0000005c;
+}
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+/*
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}*/
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.text-left-icon {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 600;
+  font-size: 36px;
+  text-align: left;
+  line-height: 40px;
+  padding-left: 1rem;
+  border-left: 5px solid #c99959;
+
+  color: #444444;
+}
+
+.second-heading {
+  font-weight: 700;
+  font-size: 48px;
+  line-height: 120%;
+  letter-spacing: 0%;
+  color: var(--heading_color);
+}
+
+
+.secondHeading {
+  font-weight: 700;
+  font-size: 48px;
+  line-height: 120%;
+  letter-spacing: 0%;
+  color: var(--heading_color);
+}
+
+.course-box {
+  border: 0.4px solid #cccccc;
+  padding: 24px;
+  border-radius: 16px;
+  background: #f1f5f9;
+}
+
+.color-primary {
+  color: var(--primary);
+}
+
+.us_card {
+  padding: 16px;
+
+  background: #f1f5f9;
+  border-radius: 16px;
+}
+
+.industry-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 24px;
+
+  background: #ebf7ff;
+  border-radius: 16px;
+}
+
+.success-card:nth-child(odd) {
+  background-color: #f9f5ed;
+}
+
+.success-card:nth-child(odd):hover h3 {
+  color: #c05519;
+}
+
+.success-card:nth-child(even) {
+  background-color: #ebf7ff;
+}
+.success-card:nth-child(even):hover h3 {
+  color: blue;
+}
+
+.inqui-label {
+  font-family: "Inter";
+  font-style: normal;
+  font-size: 20px;
+  line-height: 28px;
+
+  color: #ffffff;
+}
+
+.inqui-input {
+  padding: 12px;
+  background: #ffffff;
+  border-radius: 8px;
+
+  font-family: "Inter";
+  font-style: normal;
+  font-size: 20px;
+  line-height: 28px;
+
+  color: #666666;
+}
+
+.bg-neutral {
+  background: #f8fafc;
+}
+
+.about-color-heading {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 700;
+
+  font-size: 40px;
+  /* text-align: center; */
+
+  color: #d2ad72;
+}
+
+.taxes {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 24px;
+}
+.about-faculty-box > div {
+  justify-content: center;
+  display: flex;
+}
+
+.custom-input-gray label {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 24px;
+
+  color: #000000;
+}
+
+.ques-input input {
+  padding: 8px 16px;
+
+  background: #ffffff;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+}
+
+.ques-input input::placeholder {
+  color: #666666;
+}
+
+.ques-input label {
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 16px;
+  /* identical to box height, or 133% */
+
+  color: #444444;
+}
+
+.custom-input-gray input {
+  align-items: center;
+  padding: 12px;
+  gap: 8px;
+
+  border: 1px solid #aaaaaa;
+  border-radius: 8px;
+}
+
+.custom-input-gray select {
+  align-items: center;
+  padding: 12px;
+  gap: 8px;
+
+  border: 1px solid #aaaaaa;
+  border-radius: 8px;
+}
+
+.custom-input-gray textarea {
+  align-items: center;
+  padding: 12px;
+  gap: 8px;
+
+  border: 1px solid #aaaaaa;
+  border-radius: 8px;
+}
+
+.primary-btn {
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  gap: 8px;
+
+  background: var(--primary);
+  border-radius: 8px;
+
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 600;
+  font-size: 16px;
+
+  color: #ffffff;
+}
+.about-faculty-box > div:nth-child(2) {
+  justify-content: flex-start;
+}
+.bg-gray-light {
+  background: #eeeeee;
+}
+.bg-primary {
+  background: var(--primary);
+}
+.choose-text {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 32px;
+}
+
+.text-color {
+  color: var(--heading_color);
+}
+.font-24 {
+  font-size:24px;
+}
+/* globals.css */
+.focused-shadow {
+  box-shadow: 0px 2px 15px 4px rgba(0, 0, 0, 0.12);
+}
+
+.custom-hr {
+
+
+
+height: 1px;
+width:100%;
+background:  #AAAAAA;
+
+
+
+}
+
+.icon-button-outline {
+  align-items: center;
+  padding: 2px 3rem;
+  border: 2px solid var(--primary);
+  border-radius: 99px;
+
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 32px;
+  color: var(--primary);
+}
+
+.font-29 {
+  font-size: 29px;
+}
+
+.text-para-color {
+  color: #444444;
+}
+.font-20 {
+  font-size: 20px;
+}
+
+.weight-table {
+  padding: 24px;
+  gap: 24px;
+
+  background: #ffffff;
+  border: 1px solid #cccccc;
+  border-radius: 16px;
+}
+.font-16 {
+  font-size: 16px;
+}
+
+.title {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 600;
+  font-size: 30px;
+  line-height: 36px;
+
+  color: var(--heading_color);
+}
+.us_title {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 32px;
+
+  color: var(--heading_color);
+}
+
+.us_des {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+
+  color: #444444;
+}
+
+.icon-button {
+  background: var(--primary);
+
+  padding: 0.8rem 1rem;
+  justify-content: center;
+  color: white;
+  border-radius: 99px;
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 20px;
+
+  color: #ffffff;
+}
+
+.time-line-box {
+  position: relative;
+}
+
+.bg-gray {
+  background: #444444;
+}
+.hide-line .time-line-box::after {
+  display: none;
+}
+
+.bg-third {
+  background: #0000001a;
+  padding: 1rem 1.5rem;
+}
+.font-18 {
+  font-size: 18px;
+}
+
+.font-29 {
+  font-size: 29px;
+}
+
+.divide-y-custom {
+  border-bottom: 0.4px solid black;
+}
+.time-line-box::after {
+  content: "";
+  position: absolute;
+  width: 1.7px;
+  left: 0;
+  background: black;
+  right: 0;
+  text-align: center;
+  margin: auto;
+  height: 140%;
+  margin-top: 8px;
+}
+
+.bg-secondary {
+  background: var(--primary);
+}
+
+.para {
+  font-size: 18px;
+}
+
+.video-heading {
+  background: #cbd5e1;
+}
+.border-left {
+  border-left: 0.4px solid white;
+}
+
+.tag-ca {
+  padding: 2px 2.3rem;
+  gap: 8px;
+  font-size: 14px;
+  background: #0039d2;
+  border-radius: 99px;
+}
+@media (max-width: 767px) {
+  .para {
+    font-size: 15px;
+  }
+}
+.blinkPhone {
+  position: absolute;
+  animation: myfirst 20s linear 0.2s infinite alternate;
+  z-index: 1;
+  font-weight: 700;
+  font-size: 1em;
+  color: red;
+}
+.prose-content {
+  color: #1e293b; /* slate-800 for readability */
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.prose-content h1,
+.prose-content h2,
+.prose-content h3 {
+  color: #0f172a; /* darker headings */
+  font-weight: 600;
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.prose-content p {
+  margin-bottom: 0.75rem;
+}
+
+.prose-content ul,
+.prose-content ol {
+  padding-left: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.prose-content li {
+  margin-bottom: 0.25rem;
+}
+
+.prose-content a {
+  color: #2563eb; /* Tailwind blue-600 */
+  text-decoration: underline;
+}
+
+.prose-content a:hover {
+  color: #1d4ed8; /* Tailwind blue-700 */
+}
+/* Hide scrollbar */
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }

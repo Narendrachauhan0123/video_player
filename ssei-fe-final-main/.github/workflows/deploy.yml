@@ -1,0 +1,27 @@
+name: 🚀 Deploy Next.js with Docker
+
+on:
+  push:
+    branches:
+      - final-main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Deploy using PEM
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.HOST }}
+          username: ${{ secrets.USERNAME }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          script: |
+            cd project/ssei-fe
+            git pull
+            docker compose pull
+            docker compose up --build -d
+            docker image prune -f

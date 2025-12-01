@@ -1,0 +1,19 @@
+services:
+  nextjs-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: nextjs-app:latest
+    ports:
+      - "1234:3000"
+    environment:
+      NODE_ENV: production
+      # HOSTNAME: "0.0.0.0"
+      PORT: 3000
+    restart: unless-stopped
+    networks:
+      - lms
+
+networks:
+  lms:
+    external: true

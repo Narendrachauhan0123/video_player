@@ -1,0 +1,30 @@
+/* testimonial.module.css */
+@keyframes slideOutLeft {
+  0% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+}
+
+@keyframes slideInRight {
+  0% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.animateSlideOutLeft {
+  animation: slideOutLeft 400ms forwards;
+}
+
+.animateSlideInRight {
+  animation: slideInRight 400ms forwards;
+}

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Payment API Example</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background-color: #f8f9fa;
+        }
+        .error {
+            border-color: #dc3545;
+            background-color: #f8d7da;
+        }
+        .success {
+            border-color: #28a745;
+            background-color: #d4edda;
+        }
+    </style>
+</head>
+<body>
+    <h1>Course Payment API Example</h1>
+    
+    <div class="form-group">
+        <label for="apiToken">API Token:</label>
+        <input type="text" id="apiToken" placeholder="Enter your Moodle web service token">
+    </div>
+
+    <div class="form-group">
+        <label for="baseUrl">Moodle Base URL:</label>
+        <input type="text" id="baseUrl" placeholder="https://yourmoodle.com" value="https://yourmoodle.com">
+    </div>
+
+    <h2>1. Create Order</h2>
+    <div class="form-group">
+        <label for="courseId">Course ID:</label>
+        <input type="number" id="courseId" placeholder="123">
+    </div>
+    <div class="form-group">
+        <label for="amount">Amount:</label>
+        <input type="number" id="amount" step="0.01" placeholder="99.99">
+    </div>
+    <div class="form-group">
+        <label for="currency">Currency:</label>
+        <select id="currency">
+            <option value="USD">USD</option>
+            <option value="EUR">EUR</option>
+            <option value="GBP">GBP</option>
+            <option value="INR">INR</option>
+        </select>
+    </div>
+    <div class="form-group">
+        <label for="paymentMethod">Payment Method:</label>
+        <select id="paymentMethod">
+            <option value="stripe">Stripe</option>
+            <option value="paypal">PayPal</option>
+            <option value="razorpay">Razorpay</option>
+        </select>
+    </div>
+    <button onclick="createOrder()">Create Order</button>
+
+    <h2>2. Process Payment</h2>
+    <div class="form-group">
+        <label for="orderId">Order ID:</label>
+        <input type="text" id="orderId" placeholder="ORD_1234567890_abc123">
+    </div>
+    <div class="form-group">
+        <label for="paymentToken">Payment Token:</label>
+        <input type="text" id="paymentToken" placeholder="tok_visa_1234567890">
+    </div>
+    <button onclick="processPayment()">Process Payment</button>
+
+    <h2>3. Get Order Status</h2>
+    <div class="form-group">
+        <label for="statusOrderId">Order ID:</label>
+        <input type="text" id="statusOrderId" placeholder="ORD_1234567890_abc123">
+    </div>
+    <button onclick="getOrderStatus()">Get Order Status</button>
+
+    <h2>4. Enroll Course</h2>
+    <div class="form-group">
+        <label for="enrollOrderId">Order ID:</label>
+        <input type="text" id="enrollOrderId" placeholder="ORD_1234567890_abc123">
+    </div>
+    <div class="form-group">
+        <label for="paymentId">Payment ID:</label>
+        <input type="text" id="paymentId" placeholder="PAY_1234567890_xyz789">
+    </div>
+    <button onclick="enrollCourse()">Enroll Course</button>
+
+    <h2>5. Get User Orders</h2>
+    <div class="form-group">
+        <label for="userId">User ID (leave empty for current user):</label>
+        <input type="number" id="userId" placeholder="123">
+    </div>
+    <button onclick="getUserOrders()">Get User Orders</button>
+
+    <div id="result" class="result" style="display: none;">
+        <h3>Result:</h3>
+        <pre id="resultContent"></pre>
+    </div>
+
+    <script>
+        function showResult(data, isError = false) {
+            const resultDiv = document.getElementById('result');
+            const resultContent = document.getElementById('resultContent');
+            
+            resultDiv.style.display = 'block';
+            resultDiv.className = 'result ' + (isError ? 'error' : 'success');
+            resultContent.textContent = JSON.stringify(data, null, 2);
+        }
+
+        function getApiParams(functionName, additionalParams = {}) {
+            const baseUrl = document.getElementById('baseUrl').value;
+            const token = document.getElementById('apiToken').value;
+            
+            if (!token) {
+                showResult({error: 'Please enter API token'}, true);
+                return null;
+            }
+
+            const params = new URLSearchParams({
+                'wstoken': token,
+                'wsfunction': functionName,
+                'moodlewsrestformat': 'json',
+                ...additionalParams
+            });
+
+            return { baseUrl, params };
+        }
+
+        async function makeRequest(baseUrl, params) {
+            try {
+                const response = await fetch(`${baseUrl}/webservice/rest/server.php`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: params
+                });
+
+                const data = await response.json();
+                return data;
+            } catch (error) {
+                return { error: error.message };
+            }
+        }
+
+        async function createOrder() {
+            const apiParams = getApiParams('coursepayment_create_order', {
+                'course_id': document.getElementById('courseId').value,
+                'amount': document.getElementById('amount').value,
+                'currency': document.getElementById('currency').value,
+                'payment_method': document.getElementById('paymentMethod').value
+            });
+
+            if (!apiParams) return;
+
+            const result = await makeRequest(apiParams.baseUrl, apiParams.params);
+            showResult(result, result.error || !result.success);
+            
+            if (result.success && result.order_id) {
+                document.getElementById('orderId').value = result.order_id;
+                document.getElementById('statusOrderId').value = result.order_id;
+                document.getElementById('enrollOrderId').value = result.order_id;
+            }
+        }
+
+        async function processPayment() {
+            const apiParams = getApiParams('coursepayment_process_payment', {
+                'order_id': document.getElementById('orderId').value,
+                'payment_token': document.getElementById('paymentToken').value
+            });
+
+            if (!apiParams) return;
+
+            const result = await makeRequest(apiParams.baseUrl, apiParams.params);
+            showResult(result, result.error || !result.success);
+            
+            if (result.success && result.payment_id) {
+                document.getElementById('paymentId').value = result.payment_id;
+            }
+        }
+
+        async function getOrderStatus() {
+            const apiParams = getApiParams('coursepayment_get_order_status', {
+                'order_id': document.getElementById('statusOrderId').value
+            });
+
+            if (!apiParams) return;
+
+            const result = await makeRequest(apiParams.baseUrl, apiParams.params);
+            showResult(result, result.error || !result.success);
+        }
+
+        async function enrollCourse() {
+            const apiParams = getApiParams('coursepayment_enroll_course', {
+                'order_id': document.getElementById('enrollOrderId').value,
+                'payment_id': document.getElementById('paymentId').value
+            });
+
+            if (!apiParams) return;
+
+            const result = await makeRequest(apiParams.baseUrl, apiParams.params);
+            showResult(result, result.error || !result.success);
+        }
+
+        async function getUserOrders() {
+            const additionalParams = {};
+            const userId = document.getElementById('userId').value;
+            if (userId) {
+                additionalParams['user_id'] = userId;
+            }
+
+            const apiParams = getApiParams('coursepayment_get_user_orders', additionalParams);
+
+            if (!apiParams) return;
+
+            const result = await makeRequest(apiParams.baseUrl, apiParams.params);
+            showResult(result, result.error || !result.success);
+        }
+
+        // Auto-fill example values
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('courseId').value = '1';
+            document.getElementById('amount').value = '99.99';
+            document.getElementById('paymentToken').value = 'tok_visa_1234567890';
+        });
+    </script>
+</body>
+</html>
